@@ -1,0 +1,61 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r backend/requirements-dev.txt
+      - run: PYTHONPATH=backend pytest -q backend/tests
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - working-directory: frontend
+        run: npm ci
+      - working-directory: frontend
+        run: npm test
+      - working-directory: frontend
+        run: npm run build
+  migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: alphanumeric_ci
+          POSTGRES_USER: alphanumeric_ci
+          POSTGRES_PASSWORD: synthetic-ci-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U alphanumeric_ci -d alphanumeric_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r backend/requirements-dev.txt
+      - working-directory: backend
+        env:
+          DATABASE_URL: postgresql+psycopg://alphanumeric_ci:synthetic-ci-password@localhost:5432/alphanumeric_ci
+        run: |
+          alembic upgrade head
+          alembic current
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend, migrations]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t alphanumeric-b2b:ci .

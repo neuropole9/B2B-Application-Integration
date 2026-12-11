@@ -1,0 +1,1 @@
+Runtime application and schema changes: none. Added backend/tests/test_production_startup_guards.py (13 passing cases). Updated README.md to link the final deployment documents. Added docs/final-verification with specification, complete OpenAPI/API inventory, readiness, migration/configuration and test reports.

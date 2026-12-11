@@ -1,0 +1,107 @@
+name: businesstobusiness-main
+
+include:
+  - path: ./BusinessToBusiness-main/BusinessToBusiness-main/docker-compose.yml
+
+x-quotation-database-environment: &quotation-database-environment
+  DB_DRIVER: mysql+pymysql
+  DB_HOST: quotation-db
+  DB_PORT: "3306"
+  DB_NAME: ${QUOTE_DB_NAME:-quotation_dev}
+  DB_USER: ${QUOTE_DB_USER:-quotation_app}
+  DB_PASSWORD: ${QUOTE_DB_PASSWORD:?Set QUOTE_DB_PASSWORD in the workspace .env}
+  DB_CHARSET: utf8mb4
+
+services:
+  quotation-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${QUOTE_DB_NAME:-quotation_dev}
+      MYSQL_USER: ${QUOTE_DB_USER:-quotation_app}
+      MYSQL_PASSWORD: ${QUOTE_DB_PASSWORD:?Set QUOTE_DB_PASSWORD in the workspace .env}
+      MYSQL_ROOT_PASSWORD: ${QUOTE_MYSQL_ROOT_PASSWORD:?Set QUOTE_MYSQL_ROOT_PASSWORD in the workspace .env}
+    volumes:
+      - quotation_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  quotation-migrate:
+    build:
+      context: ./Alphanumeric-Integration/quotation_format-main/quotation_format-main/backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./Alphanumeric-Integration/quotation_format-main/quotation_format-main/backend/.env
+    environment:
+      <<: *quotation-database-environment
+      FRONTEND_ORIGIN: ${QUOTATION_FRONTEND_ORIGIN:-http://localhost:5174}
+    depends_on:
+      quotation-db:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "heads"]
+    restart: "no"
+
+  quotation-api:
+    build:
+      context: ./Alphanumeric-Integration/quotation_format-main/quotation_format-main/backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./Alphanumeric-Integration/quotation_format-main/quotation_format-main/backend/.env
+    environment:
+      <<: *quotation-database-environment
+      FRONTEND_ORIGIN: ${QUOTATION_FRONTEND_ORIGIN:-http://localhost:5174}
+      MEDIA_ROOT: /app/media
+    volumes:
+      - quotation_media_data:/app/media
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      quotation-db:
+        condition: service_healthy
+      quotation-migrate:
+        condition: service_completed_successfully
+    ports:
+      - "8001:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  quotation-frontend:
+    build:
+      context: ./Alphanumeric-Integration/quotation_format-main/quotation_format-main/frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${QUOTATION_API_URL:-http://localhost:8001}
+    depends_on:
+      quotation-api:
+        condition: service_healthy
+    ports:
+      - "5174:80"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  pingo-screens:
+    build:
+      context: ./Alphanumeric-Integration/Pingo-Quotation-generator-main/Pingo-Quotation-generator-main
+      dockerfile: Dockerfile
+    depends_on:
+      quotation-api:
+        condition: service_healthy
+    ports:
+      - "8081:80"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  quotation_mysql_data:
+  quotation_media_data:

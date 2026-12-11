@@ -1,0 +1,42 @@
+{
+  "openapi_paths": 182,
+  "http_operations": 231,
+  "authenticated_operations": 223,
+  "anonymous_failures": [],
+  "public_operations": [
+    [
+      "POST",
+      "/api/v1/auth/login"
+    ],
+    [
+      "POST",
+      "/api/v1/auth/refresh"
+    ],
+    [
+      "POST",
+      "/api/v1/auth/logout"
+    ],
+    [
+      "GET",
+      "/api/v1/auth/invitation-info"
+    ],
+    [
+      "POST",
+      "/api/v1/auth/activate-invitation"
+    ],
+    [
+      "GET",
+      "/health"
+    ],
+    [
+      "GET",
+      "/health/live"
+    ],
+    [
+      "GET",
+      "/health/ready"
+    ]
+  ],
+  "version": "5.1.1",
+  "openapi_http_operations": 229
+}

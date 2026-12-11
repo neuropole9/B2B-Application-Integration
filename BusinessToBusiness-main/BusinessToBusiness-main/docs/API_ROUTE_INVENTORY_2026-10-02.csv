@@ -1,0 +1,208 @@
+method,path,operation_id,tags,summary
+GET,/api/v1/announcements,announcements_api_v1_announcements_get,,Announcements
+POST,/api/v1/announcements,create_announcement_api_v1_announcements_post,,Create Announcement
+POST,/api/v1/announcements/{announcement_id}/status,announcement_status_api_v1_announcements__announcement_id__status_post,,Announcement Status
+GET,/api/v1/approval-requests,approvals_api_v1_approval_requests_get,,Approvals
+POST,/api/v1/approval-requests,request_approval_api_v1_approval_requests_post,,Request Approval
+POST,/api/v1/approval-requests/{approval_id}/decision,decide_approval_api_v1_approval_requests__approval_id__decision_post,,Decide Approval
+GET,/api/v1/audit-logs,audit_logs_api_v1_audit_logs_get,,Audit Logs
+POST,/api/v1/auth/activate-invitation,activate_invitation_api_v1_auth_activate_invitation_post,Release 5 application isolation,Activate Invitation
+POST,/api/v1/auth/change-password,change_password_api_v1_auth_change_password_post,release completion,Change Password
+GET,/api/v1/auth/invitation-info,invitation_info_api_v1_auth_invitation_info_get,Release 5 application isolation,Invitation Info
+POST,/api/v1/auth/login,login_api_v1_auth_login_post,,Login
+POST,/api/v1/auth/logout,logout_api_v1_auth_logout_post,,Logout
+GET,/api/v1/auth/me,me_api_v1_auth_me_get,,Me
+POST,/api/v1/auth/refresh,refresh_api_v1_auth_refresh_post,,Refresh
+GET,/api/v1/buildings/{building_id}/floors,building_floors_api_v1_buildings__building_id__floors_get,project workspace,Building Floors
+GET,/api/v1/catalogue-import/template.xlsx,import_template_api_v1_catalogue_import_template_xlsx_get,,Import Template
+POST,/api/v1/catalogue-imports,catalogue_import_api_v1_catalogue_imports_post,,Catalogue Import
+GET,/api/v1/catalogue-imports,import_history_api_v1_catalogue_imports_get,,Import History
+GET,/api/v1/catalogue-imports/{job_id}/errors.csv,import_errors_api_v1_catalogue_imports__job_id__errors_csv_get,,Import Errors
+POST,/api/v1/catalogue/arcot/imports,run_arcot_import_api_v1_catalogue_arcot_imports_post,authorized Arcot catalogue import,Run Arcot Import
+GET,/api/v1/catalogue/arcot/imports/{job_id}/report.csv,arcot_report_api_v1_catalogue_arcot_imports__job_id__report_csv_get,authorized Arcot catalogue import,Arcot Report
+POST,/api/v1/catalogue/categories,create_category_api_v1_catalogue_categories_post,Release 5 application isolation,Create Category
+PUT,/api/v1/catalogue/categories/reorder,reorder_categories_api_v1_catalogue_categories_reorder_put,Release 5 application isolation,Reorder Categories
+GET,/api/v1/catalogue/categories/tree,category_tree_api_v1_catalogue_categories_tree_get,Release 5 application isolation,Category Tree
+PATCH,/api/v1/catalogue/categories/{category_id},update_category_api_v1_catalogue_categories__category_id__patch,Release 5 application isolation,Update Category
+GET,/api/v1/catalogue/summary,summary_api_v1_catalogue_summary_get,Release 5.0.4 catalogue management,Summary
+GET,/api/v1/catalogue/versions,versions_api_v1_catalogue_versions_get,Release 5.0.4 catalogue management,Versions
+POST,/api/v1/catalogue/versions,publish_api_v1_catalogue_versions_post,Release 5.0.4 catalogue management,Publish
+POST,/api/v1/catalogue/versions/{publication_id}/archive,archive_api_v1_catalogue_versions__publication_id__archive_post,Release 5.0.4 catalogue management,Archive
+GET,/api/v1/catalogue/versions/{publication_id}/pdf,download_api_v1_catalogue_versions__publication_id__pdf_get,Release 5.0.4 catalogue management,Download
+GET,/api/v1/categories,categories_api_v1_categories_get,,Categories
+GET,/api/v1/categories/{category_id}/spec-definitions,spec_definitions_api_v1_categories__category_id__spec_definitions_get,release completion,Spec Definitions
+POST,/api/v1/categories/{category_id}/spec-definitions,add_spec_definition_api_v1_categories__category_id__spec_definitions_post,release completion,Add Spec Definition
+POST,/api/v1/customer-invitations/{invitation_id}/resend,resend_invitation_api_v1_customer_invitations__invitation_id__resend_post,Release 5 application isolation,Resend Invitation
+POST,/api/v1/customer-invitations/{invitation_id}/revoke,revoke_invitation_api_v1_customer_invitations__invitation_id__revoke_post,Release 5 application isolation,Revoke Invitation
+GET,/api/v1/customers,customers_api_v1_customers_get,,Customers
+POST,/api/v1/customers,add_customer_api_v1_customers_post,,Add Customer
+GET,/api/v1/customers/{cid},customer_detail_api_v1_customers__cid__get,,Customer Detail
+PATCH,/api/v1/customers/{customer_id},update_customer_api_v1_customers__customer_id__patch,project workspace,Update Customer
+GET,/api/v1/customers/{customer_id}/contacts,customer_contacts_api_v1_customers__customer_id__contacts_get,release completion,Customer Contacts
+POST,/api/v1/customers/{customer_id}/contacts,add_customer_contact_api_v1_customers__customer_id__contacts_post,release completion,Add Customer Contact
+POST,/api/v1/customers/{customer_id}/projects,create_project_api_v1_customers__customer_id__projects_post,release completion,Create Project
+GET,/api/v1/dashboard,dashboard_api_v1_dashboard_get,,Dashboard
+GET,/api/v1/dispatches,list_dispatches_api_v1_dispatches_get,,List Dispatches
+POST,/api/v1/dispatches,create_dispatch_api_v1_dispatches_post,,Create Dispatch
+POST,/api/v1/dispatches/{dispatch_id}/status,dispatch_status_api_v1_dispatches__dispatch_id__status_post,,Dispatch Status
+GET,/api/v1/email-deliveries,email_deliveries_api_v1_email_deliveries_get,,Email Deliveries
+POST,/api/v1/email-deliveries,queue_email_api_v1_email_deliveries_post,,Queue Email
+POST,/api/v1/email-deliveries/{delivery_id}/retry,retry_email_api_v1_email_deliveries__delivery_id__retry_post,,Retry Email
+GET,/api/v1/financial-documents,financial_documents_api_v1_financial_documents_get,,Financial Documents
+POST,/api/v1/financial-documents,create_financial_document_api_v1_financial_documents_post,,Create Financial Document
+GET,/api/v1/financial-documents/{document_id},financial_document_api_v1_financial_documents__document_id__get,,Financial Document
+POST,/api/v1/financial-documents/{document_id}/cancel,cancel_financial_document_api_v1_financial_documents__document_id__cancel_post,,Cancel Financial Document
+POST,/api/v1/financial-documents/{document_id}/issue,issue_financial_document_api_v1_financial_documents__document_id__issue_post,,Issue Financial Document
+GET,/api/v1/financial-documents/{document_id}/pdf,financial_pdf_api_v1_financial_documents__document_id__pdf_get,,Financial Pdf
+PATCH,/api/v1/floors/{floor_id},update_floor_api_v1_floors__floor_id__patch,release completion,Update Floor
+DELETE,/api/v1/floors/{floor_id},archive_floor_api_v1_floors__floor_id__delete,release completion,Archive Floor
+GET,/api/v1/floors/{floor_id}/rooms,floor_rooms_api_v1_floors__floor_id__rooms_get,project workspace,Floor Rooms
+POST,/api/v1/floors/{floor_id}/rooms,create_room_api_v1_floors__floor_id__rooms_post,release completion,Create Room
+GET,/api/v1/inquiries,inquiries_api_v1_inquiries_get,,Inquiries
+POST,/api/v1/inquiries,create_inquiry_api_v1_inquiries_post,,Create Inquiry
+GET,/api/v1/inquiries/{iid},inquiry_detail_api_v1_inquiries__iid__get,,Inquiry Detail
+PATCH,/api/v1/inquiries/{iid},update_inquiry_api_v1_inquiries__iid__patch,,Update Inquiry
+GET,/api/v1/inquiries/{iid}/boq,inquiry_boq_api_v1_inquiries__iid__boq_get,,Inquiry Boq
+GET,/api/v1/inquiries/{iid}/boq.xlsx,inquiry_boq_excel_api_v1_inquiries__iid__boq_xlsx_get,,Inquiry Boq Excel
+GET,/api/v1/inquiries/{iid}/quotation,inquiry_quotation_api_v1_inquiries__iid__quotation_get,,Inquiry Quotation
+POST,/api/v1/inquiries/{iid}/quotation,make_quotation_api_v1_inquiries__iid__quotation_post,,Make Quotation
+POST,/api/v1/inquiries/{iid}/quotation/refresh,refresh_quotation_api_v1_inquiries__iid__quotation_refresh_post,,Refresh Quotation
+POST,/api/v1/inquiries/{iid}/quotation/revision,new_quotation_revision_api_v1_inquiries__iid__quotation_revision_post,,New Quotation Revision
+POST,/api/v1/inquiries/{iid}/submit,submit_inquiry_api_v1_inquiries__iid__submit_post,,Submit Inquiry
+POST,/api/v1/inquiries/{inquiry_id}/customer-invitations,create_invitation_api_v1_inquiries__inquiry_id__customer_invitations_post,Release 5 application isolation,Create Invitation
+POST,/api/v1/inquiries/{inquiry_id}/stage,transition_inquiry_api_v1_inquiries__inquiry_id__stage_post,,Transition Inquiry
+GET,/api/v1/inquiries/{inquiry_id}/stage-history,inquiry_stage_history_api_v1_inquiries__inquiry_id__stage_history_get,,Inquiry Stage History
+GET,/api/v1/invoices,invoices_api_v1_invoices_get,,Invoices
+GET,/api/v1/invoices/{iid},invoice_detail_api_v1_invoices__iid__get,,Invoice Detail
+GET,/api/v1/invoices/{iid}/pdf,invoice_pdf_ep_api_v1_invoices__iid__pdf_get,,Invoice Pdf Ep
+POST,/api/v1/invoices/{invoice_id}/payments,record_payment_api_v1_invoices__invoice_id__payments_post,release completion,Record Payment
+PATCH,/api/v1/main-boards/{board_id},update_board_api_v1_main_boards__board_id__patch,release completion,Update Board
+DELETE,/api/v1/main-boards/{board_id},archive_board_api_v1_main_boards__board_id__delete,release completion,Archive Board
+GET,/api/v1/media-storage/quota,media_quota_api_v1_media_storage_quota_get,Release 5 application isolation,Media Quota
+GET,/api/v1/notification-preferences,preferences_api_v1_notification_preferences_get,,Preferences
+PUT,/api/v1/notification-preferences/{event_key},set_preference_api_v1_notification_preferences__event_key__put,,Set Preference
+GET,/api/v1/notifications,notifications_api_v1_notifications_get,,Notifications
+POST,/api/v1/notifications/{notification_id}/read,read_notification_api_v1_notifications__notification_id__read_post,,Read Notification
+GET,/api/v1/operations/dashboard,operations_dashboard_api_v1_operations_dashboard_get,,Operations Dashboard
+GET,/api/v1/orders,orders_api_v1_orders_get,,Orders
+GET,/api/v1/orders/{oid},order_detail_api_v1_orders__oid__get,,Order Detail
+POST,/api/v1/orders/{oid}/invoice,order_invoice_api_v1_orders__oid__invoice_post,,Order Invoice
+POST,/api/v1/orders/{oid}/status,order_status_api_v1_orders__oid__status_post,,Order Status
+GET,/api/v1/partners,list_partners_api_v1_partners_get,,List Partners
+POST,/api/v1/partners,create_partner_api_v1_partners_post,,Create Partner
+POST,/api/v1/partners/{partner_id}/status,partner_status_api_v1_partners__partner_id__status_post,,Partner Status
+GET,/api/v1/pricing-rules,pricing_rules_api_v1_pricing_rules_get,,Pricing Rules
+POST,/api/v1/pricing-rules,create_pricing_rule_api_v1_pricing_rules_post,,Create Pricing Rule
+PATCH,/api/v1/pricing-rules/{rule_id},update_pricing_rule_api_v1_pricing_rules__rule_id__patch,,Update Pricing Rule
+GET,/api/v1/pricing/explain,pricing_explain_api_v1_pricing_explain_get,,Pricing Explain
+GET,/api/v1/product-families,list_families_api_v1_product_families_get,catalogue,List Families
+POST,/api/v1/product-families,create_family_api_v1_product_families_post,catalogue,Create Family
+GET,/api/v1/product-families/{family_id},family_detail_api_v1_product_families__family_id__get,catalogue,Family Detail
+PATCH,/api/v1/product-families/{family_id},update_family_api_v1_product_families__family_id__patch,catalogue,Update Family
+POST,/api/v1/product-families/{family_id}/variants,create_variant_api_v1_product_families__family_id__variants_post,catalogue,Create Variant
+PATCH,/api/v1/product-media/{media_id},update_media_api_v1_product_media__media_id__patch,catalogue,Update Media
+DELETE,/api/v1/product-media/{media_id},delete_media_api_v1_product_media__media_id__delete,catalogue,Delete Media
+GET,/api/v1/product-media/{media_id}/file,media_file_api_v1_product_media__media_id__file_get,catalogue,Media File
+GET,/api/v1/product-media/{media_id}/secure-file,secure_media_api_v1_product_media__media_id__secure_file_get,Release 5 application isolation,Secure Media
+GET,/api/v1/product-proposals/pending,pending_proposals_api_v1_product_proposals_pending_get,project workspace,Pending Proposals
+PATCH,/api/v1/product-proposals/{proposal_id}/decision,decide_proposal_api_v1_product_proposals__proposal_id__decision_patch,project workspace,Decide Proposal
+POST,/api/v1/product-proposals/{proposal_id}/withdraw,withdraw_proposal_api_v1_product_proposals__proposal_id__withdraw_post,project workspace,Withdraw Proposal
+POST,/api/v1/product-requests,product_request_api_v1_product_requests_post,,Product Request
+POST,/api/v1/product-variants/{product_id}/images,upload_product_image_api_v1_product_variants__product_id__images_post,Release 5 application isolation,Upload Product Image
+PUT,/api/v1/product-variants/{product_id}/specifications,set_spec_values_api_v1_product_variants__product_id__specifications_put,Release 5 application isolation,Set Spec Values
+PATCH,/api/v1/product-variants/{variant_id},update_variant_api_v1_product_variants__variant_id__patch,catalogue,Update Variant
+POST,/api/v1/product-variants/{variant_id}/media,upload_media_api_v1_product_variants__variant_id__media_post,catalogue,Upload Media
+GET,/api/v1/product-variants/{variant_id}/prices,price_history_api_v1_product_variants__variant_id__prices_get,catalogue,Price History
+POST,/api/v1/product-variants/{variant_id}/prices,add_price_history_api_v1_product_variants__variant_id__prices_post,catalogue,Add Price History
+GET,/api/v1/products,products_api_v1_products_get,,Products
+POST,/api/v1/products,add_product_api_v1_products_post,,Add Product
+GET,/api/v1/products/{pid},product_detail_api_v1_products__pid__get,,Product Detail
+POST,/api/v1/products/{pid}/stock,adjust_stock_api_v1_products__pid__stock_post,,Adjust Stock
+DELETE,/api/v1/project-documents/{document_id},archive_project_document_api_v1_project_documents__document_id__delete,release completion,Archive Project Document
+GET,/api/v1/project-documents/{document_id}/file,project_document_file_api_v1_project_documents__document_id__file_get,release completion,Project Document File
+GET,/api/v1/projects,projects_api_v1_projects_get,,Projects
+GET,/api/v1/projects/{pid},project_detail_api_v1_projects__pid__get,,Project Detail
+GET,/api/v1/projects/{pid}/inquiries,project_inquiries_api_v1_projects__pid__inquiries_get,,Project Inquiries
+GET,/api/v1/projects/{pid}/invoices,project_invoices_api_v1_projects__pid__invoices_get,,Project Invoices
+GET,/api/v1/projects/{pid}/orders,project_orders_api_v1_projects__pid__orders_get,,Project Orders
+GET,/api/v1/projects/{pid}/quotations,project_quotations_api_v1_projects__pid__quotations_get,,Project Quotations
+GET,/api/v1/projects/{pid}/structure,get_project_structure_api_v1_projects__pid__structure_get,,Get Project Structure
+GET,/api/v1/projects/{pid}/users,get_project_users_api_v1_projects__pid__users_get,,Get Project Users
+POST,/api/v1/projects/{pid}/users,add_project_user_api_v1_projects__pid__users_post,,Add Project User
+PATCH,/api/v1/projects/{pid}/users/{uid},update_project_user_api_v1_projects__pid__users__uid__patch,,Update Project User
+DELETE,/api/v1/projects/{pid}/users/{uid},remove_project_user_api_v1_projects__pid__users__uid__delete,,Remove Project User
+POST,/api/v1/projects/{pid}/users/{uid}/reissue-temporary,reissue_temporary_api_v1_projects__pid__users__uid__reissue_temporary_post,,Reissue Temporary
+POST,/api/v1/projects/{pid}/users/{uid}/resend,resend_project_access_api_v1_projects__pid__users__uid__resend_post,,Resend Project Access
+PATCH,/api/v1/projects/{project_id},update_project_api_v1_projects__project_id__patch,project workspace,Update Project
+GET,/api/v1/projects/{project_id}/book.pdf,project_book_api_v1_projects__project_id__book_pdf_get,reports,Project Book
+GET,/api/v1/projects/{project_id}/boq.xlsx,project_boq_api_v1_projects__project_id__boq_xlsx_get,reports,Project Boq
+GET,/api/v1/projects/{project_id}/buildings,project_buildings_api_v1_projects__project_id__buildings_get,project workspace,Project Buildings
+POST,/api/v1/projects/{project_id}/buildings,create_building_api_v1_projects__project_id__buildings_post,project workspace,Create Building
+PATCH,/api/v1/projects/{project_id}/buildings/{building_id},update_building_api_v1_projects__project_id__buildings__building_id__patch,project workspace,Update Building
+GET,/api/v1/projects/{project_id}/buildings/{building_id},building_detail_api_v1_projects__project_id__buildings__building_id__get,project workspace,Building Detail
+GET,/api/v1/projects/{project_id}/buildings/{building_id}/book.pdf,building_book_api_v1_projects__project_id__buildings__building_id__book_pdf_get,reports,Building Book
+GET,/api/v1/projects/{project_id}/buildings/{building_id}/boq.xlsx,building_boq_api_v1_projects__project_id__buildings__building_id__boq_xlsx_get,reports,Building Boq
+POST,/api/v1/projects/{project_id}/buildings/{building_id}/floors,create_floor_api_v1_projects__project_id__buildings__building_id__floors_post,release completion,Create Floor
+GET,/api/v1/projects/{project_id}/buildings/{building_id}/floors/{floor_id},floor_detail_api_v1_projects__project_id__buildings__building_id__floors__floor_id__get,release completion,Floor Detail
+GET,/api/v1/projects/{project_id}/buildings/{building_id}/floors/{floor_id}/sheet.pdf,floor_sheet_api_v1_projects__project_id__buildings__building_id__floors__floor_id__sheet_pdf_get,reports,Floor Sheet
+GET,/api/v1/projects/{project_id}/buildings/{building_id}/main-boards,building_boards_api_v1_projects__project_id__buildings__building_id__main_boards_get,project workspace,Building Boards
+POST,/api/v1/projects/{project_id}/buildings/{building_id}/main-boards,create_board_api_v1_projects__project_id__buildings__building_id__main_boards_post,project workspace,Create Board
+GET,/api/v1/projects/{project_id}/buildings/{building_id}/rooms/{room_id}/sheet.pdf,room_sheet_api_v1_projects__project_id__buildings__building_id__rooms__room_id__sheet_pdf_get,reports,Room Sheet
+GET,/api/v1/projects/{project_id}/documents,project_documents_api_v1_projects__project_id__documents_get,release completion,Project Documents
+POST,/api/v1/projects/{project_id}/documents,upload_project_document_api_v1_projects__project_id__documents_post,release completion,Upload Project Document
+GET,/api/v1/projects/{project_id}/stakeholders,project_stakeholders_api_v1_projects__project_id__stakeholders_get,release completion,Project Stakeholders
+POST,/api/v1/projects/{project_id}/stakeholders,add_project_stakeholder_api_v1_projects__project_id__stakeholders_post,release completion,Add Project Stakeholder
+GET,/api/v1/quotations,quotations_api_v1_quotations_get,,Quotations
+GET,/api/v1/quotations/{qid},quotation_detail_api_v1_quotations__qid__get,,Quotation Detail
+PATCH,/api/v1/quotations/{qid}/discount,quotation_discount_api_v1_quotations__qid__discount_patch,,Quotation Discount
+POST,/api/v1/quotations/{qid}/order,quotation_to_order_api_v1_quotations__qid__order_post,,Quotation To Order
+GET,/api/v1/quotations/{qid}/pdf,quote_pdf_api_v1_quotations__qid__pdf_get,,Quote Pdf
+POST,/api/v1/quotations/{qid}/status,quotation_status_api_v1_quotations__qid__status_post,,Quotation Status
+POST,/api/v1/quotations/{quotation_id}/revise,revise_quotation_api_v1_quotations__quotation_id__revise_post,release completion,Revise Quotation
+PATCH,/api/v1/quotations/{quotation_id}/terms,update_quotation_terms_api_v1_quotations__quotation_id__terms_patch,release completion,Update Quotation Terms
+GET,/api/v1/resources,resources_api_v1_resources_get,,Resources
+POST,/api/v1/resources,create_resource_api_v1_resources_post,,Create Resource
+POST,/api/v1/resources/{resource_id}/status,resource_status_api_v1_resources__resource_id__status_post,,Resource Status
+GET,/api/v1/rmas,list_rmas_api_v1_rmas_get,,List Rmas
+POST,/api/v1/rmas,create_rma_api_v1_rmas_post,,Create Rma
+PATCH,/api/v1/rmas/{rma_id}/assessment,assess_rma_api_v1_rmas__rma_id__assessment_patch,,Assess Rma
+POST,/api/v1/rmas/{rma_id}/evidence,upload_rma_evidence_api_v1_rmas__rma_id__evidence_post,,Upload Rma Evidence
+GET,/api/v1/rmas/{rma_id}/evidence,list_rma_evidence_api_v1_rmas__rma_id__evidence_get,,List Rma Evidence
+GET,/api/v1/rmas/{rma_id}/evidence/{evidence_id}/download,download_rma_evidence_api_v1_rmas__rma_id__evidence__evidence_id__download_get,,Download Rma Evidence
+POST,/api/v1/rmas/{rma_id}/parts,add_rma_part_api_v1_rmas__rma_id__parts_post,,Add Rma Part
+GET,/api/v1/rmas/{rma_id}/service-detail,rma_service_detail_api_v1_rmas__rma_id__service_detail_get,,Rma Service Detail
+GET,/api/v1/rmas/{rma_id}/service-report.pdf,rma_report_api_v1_rmas__rma_id__service_report_pdf_get,,Rma Report
+POST,/api/v1/rmas/{rma_id}/status,transition_rma_api_v1_rmas__rma_id__status_post,,Transition Rma
+GET,/api/v1/rooms/{room_id},room_detail_api_v1_rooms__room_id__get,project workspace,Room Detail
+PATCH,/api/v1/rooms/{room_id},update_room_api_v1_rooms__room_id__patch,release completion,Update Room
+DELETE,/api/v1/rooms/{room_id},archive_room_api_v1_rooms__room_id__delete,release completion,Archive Room
+POST,/api/v1/rooms/{room_id}/product-proposals,create_proposal_api_v1_rooms__room_id__product_proposals_post,project workspace,Create Proposal
+GET,/api/v1/rooms/{room_id}/products,room_products_api_v1_rooms__room_id__products_get,project workspace,Room Products
+POST,/api/v1/rooms/{room_id}/products,add_room_product_api_v1_rooms__room_id__products_post,project workspace,Add Room Product
+PATCH,/api/v1/rooms/{room_id}/products/{selection_id},update_room_product_api_v1_rooms__room_id__products__selection_id__patch,project workspace,Update Room Product
+DELETE,/api/v1/rooms/{room_id}/products/{selection_id},delete_room_product_api_v1_rooms__room_id__products__selection_id__delete,project workspace,Delete Room Product
+GET,/api/v1/sales-targets,targets_api_v1_sales_targets_get,,Targets
+POST,/api/v1/sales-targets,create_target_api_v1_sales_targets_post,,Create Target
+GET,/api/v1/sales-targets/export.csv,target_export_api_v1_sales_targets_export_csv_get,,Target Export
+GET,/api/v1/sales-targets/id/{target_id},target_drilldown_api_v1_sales_targets_id__target_id__get,,Target Drilldown
+GET,/api/v1/search,search_api_v1_search_get,,Search
+GET,/api/v1/serial-units,serial_units_api_v1_serial_units_get,,Serial Units
+POST,/api/v1/serial-units,create_serial_api_v1_serial_units_post,,Create Serial
+GET,/api/v1/settings,get_settings_ep_api_v1_settings_get,,Get Settings Ep
+GET,/api/v1/specification-definitions,spec_definitions_api_v1_specification_definitions_get,Release 5 application isolation,Spec Definitions
+POST,/api/v1/specification-definitions,add_spec_definition_api_v1_specification_definitions_post,Release 5 application isolation,Add Spec Definition
+GET,/api/v1/stock/balances,stock_balances_api_v1_stock_balances_get,,Stock Balances
+POST,/api/v1/stock/movements,stock_movement_api_v1_stock_movements_post,,Stock Movement
+GET,/api/v1/tickets,tickets_api_v1_tickets_get,,Tickets
+POST,/api/v1/tickets,create_ticket_api_v1_tickets_post,,Create Ticket
+POST,/api/v1/tickets/{ticket_id}/status,ticket_status_api_v1_tickets__ticket_id__status_post,,Ticket Status
+GET,/api/v1/users,users_api_v1_users_get,,Users
+POST,/api/v1/users,create_user_api_v1_users_post,,Create User
+POST,/api/v1/users/invite,invite_user_api_v1_users_invite_post,,Invite User
+GET,/api/v1/users/lookup,lookup_user_api_v1_users_lookup_get,,Lookup User
+POST,/api/v1/users/{uid}/invite/resend,resend_account_invite_api_v1_users__uid__invite_resend_post,,Resend Account Invite
+POST,/api/v1/users/{uid}/status,user_status_api_v1_users__uid__status_post,,User Status
+GET,/api/v1/warehouses,warehouses_api_v1_warehouses_get,,Warehouses
+POST,/api/v1/warehouses,create_warehouse_api_v1_warehouses_post,,Create Warehouse
+POST,/api/v1/warehouses/{warehouse_id}/status,warehouse_status_api_v1_warehouses__warehouse_id__status_post,,Warehouse Status
+GET,/health,health_health_get,,Health
