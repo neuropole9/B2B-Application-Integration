@@ -1,5 +1,4 @@
 # These application trees have their own repository or are maintained separately.
-/quotation_format-main/
 /Automic-invoice-generator/
 /quotation-format-main/
 
@@ -19,8 +18,6 @@
 **/outputs/
 **/work/
 **/docker/
-**/Dockerfile
-**/.dockerignore
 
 # Local credentials and environment files.
 **/.env

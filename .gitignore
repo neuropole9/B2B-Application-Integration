@@ -1,1 +1,27 @@
-.env
+
+# Separately maintained application trees
+/Automic-invoice-generator/
+/quotation-format-main/
+
+# Local dependencies and generated output
+**/node_modules/
+**/venv/
+**/.venv/
+**/dist/
+**/build/
+**/.pytest_cache/
+**/__pycache__/
+**/*.py[cod]
+**/*.tsbuildinfo
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/outputs/
+**/work/
+**/docker/
+
+# Local credentials and environment files
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example

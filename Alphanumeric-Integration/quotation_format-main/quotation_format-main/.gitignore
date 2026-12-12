@@ -1,0 +1,45 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.DS_Store
+*.pyc
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+
+# Python
+.venv/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+
+# Node.js
+node_modules/
+dist/
+build/
+
+# Local data and private uploads
+private_lighting/
+private_chat_uploads/
+private_chat_uploads*/
+*.sqlite
+*.sqlite3
+*.db
+
+# Temporary and generated files
+*.bak
+*.log
+*.zip
+.DS_Store

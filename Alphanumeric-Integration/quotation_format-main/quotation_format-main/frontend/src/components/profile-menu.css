@@ -1,0 +1,40 @@
+/* Isolated account-menu styles: do not change dashboard, quotation, or sidebar rules. */
+.alpha-profile { position: relative; display: flex; align-items: center; z-index: 30; min-width: 0; }
+.alpha-profile .alpha-profile-trigger {
+  display: flex !important; align-items: center; gap: 10px; padding: 6px 10px !important;
+  border: 1px solid #e3eaf3 !important; border-radius: 12px !important;
+  background: #fff !important; color: #263b57 !important; box-shadow: none !important;
+  max-width: 250px; min-height: 45px;
+}
+.alpha-profile .alpha-profile-trigger:hover, .alpha-profile .alpha-profile-trigger[aria-expanded="true"] {
+  background: #f5f8fe !important; border-color: #b8cbea !important;
+}
+.alpha-profile-avatar { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; object-fit: cover; }
+.alpha-profile-initial { display: grid; place-items: center; background: #e6efff; color: #315fbb; font-weight: 700; }
+.alpha-profile-trigger-name { font-size: 13px; font-weight: 650; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alpha-profile-trigger svg { color: #74839c; flex-shrink: 0; transition: transform .15s ease; }
+.alpha-profile-chevron-open { transform: rotate(180deg); }
+.alpha-profile-popover {
+  position: absolute; top: calc(100% + 10px); right: 0; width: min(310px, calc(100vw - 24px));
+  background: #fff; border: 1px solid #e3eaf3; border-radius: 14px;
+  box-shadow: 0 14px 38px rgba(24, 44, 76, .15); padding: 12px; z-index: 100;
+  color: #253750;
+}
+.alpha-profile-card { display: flex; align-items: center; gap: 12px; padding: 8px 5px 13px; }
+.alpha-profile-avatar-large { width: 44px; height: 44px; flex-basis: 44px; }
+.alpha-profile-identity { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.alpha-profile-identity strong { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alpha-profile-identity span { font-size: 12px; color: #77869a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alpha-profile-meta { display: flex; gap: 10px; align-items: center; padding: 10px 7px; color: #50647d; font-size: 12px; min-width: 0; }
+.alpha-profile-meta svg { flex: 0 0 auto; color: #7e91ab; }
+.alpha-profile-meta span { min-width: 0; overflow-wrap: anywhere; }
+.alpha-profile-divider { border-top: 1px solid #e9edf4; margin: 7px 0; }
+.alpha-profile .alpha-profile-signout {
+  display: flex !important; align-items: center; justify-content: flex-start; gap: 10px;
+  width: 100%; padding: 11px 9px !important; background: transparent !important;
+  color: #b33b44 !important; border: none !important; border-radius: 8px !important;
+  text-align: left; font-size: 13px; font-weight: 650; box-shadow: none !important;
+}
+.alpha-profile .alpha-profile-signout:hover { background: #fff1f2 !important; }
+.alpha-profile .alpha-profile-trigger:focus-visible, .alpha-profile .alpha-profile-signout:focus-visible { outline: 2px solid #315fbb; outline-offset: 2px; }
+@media (max-width: 600px) { .alpha-profile-trigger-name { display: none; } .alpha-profile .alpha-profile-trigger { padding: 6px !important; } }
