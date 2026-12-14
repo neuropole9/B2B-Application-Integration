@@ -22,7 +22,10 @@ vi.mock("@clerk/react", () => ({
 import Layout from "../app/Layout";
 import QuotationsWorkspace from "./QuotationsWorkspace";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 function CurrentPath() {
   const location = useLocation();
@@ -53,6 +56,7 @@ describe("Quotations workspace navigation", () => {
   });
 
   it("returns to the previous workspace after a trusted frame Back message", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("quotation-b2b-session-v1")));
     render(
       <MemoryRouter
         initialEntries={[
@@ -72,9 +76,10 @@ describe("Quotations workspace navigation", () => {
       </MemoryRouter>,
     );
 
-    const frame = screen.getByTitle(
+    const frame = await screen.findByTitle(
       "AlphaNumeric Quotation Studio",
     ) as HTMLIFrameElement;
+    expect(new URL(frame.src).searchParams.get("b2b-session")).toBe("1");
     window.dispatchEvent(
       new MessageEvent("message", {
         origin: "http://localhost:5174",
@@ -86,5 +91,13 @@ describe("Quotations workspace navigation", () => {
     expect(
       (await screen.findByTestId("current-path")).textContent,
     ).toBe("/app/automation/projects/42");
+  });
+
+  it("does not embed a standalone frontend without the shared-session marker", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("<html>Sign in to quotation format</html>")));
+    render(<MemoryRouter><QuotationsWorkspace /></MemoryRouter>);
+
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.queryByTitle("AlphaNumeric Quotation Studio")).toBeNull();
   });
 });

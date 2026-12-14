@@ -192,8 +192,12 @@ export function App() {
 
   useEffect(() => {
     if (window.parent === window) {
-      setDefaultSignatureLoading(false);
-      setDefaultSignatureError("Open Pingo Screens from the authenticated B2B application to load the protected default signature.");
+      const studio = new URL(window.location.href);
+      studio.port = "5174";
+      studio.pathname = "/pingo-screens";
+      studio.search = "";
+      studio.hash = "";
+      window.location.replace(studio);
       return;
     }
 

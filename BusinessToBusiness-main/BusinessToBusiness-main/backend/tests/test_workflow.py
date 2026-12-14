@@ -38,6 +38,36 @@ def csrf(client: TestClient):
     return {'X-CSRF-Token': client.cookies.get('csrf_token')}
 
 
+def test_quotation_token_follows_b2b_session():
+    base = "/api/v1/auth"
+    with TestClient(app) as client:
+        assert client.post(f"{base}/login", json={
+            "email": "fixture-admin@example.com", "password": "Admin@12345",
+        }).status_code == 200
+        assert client.post(f"{base}/quotation-token").status_code == 403
+        issued = client.post(f"{base}/quotation-token", headers=csrf(client))
+        assert issued.status_code == 200
+        scoped = {"Authorization": "Bearer " + issued.json()["token"]}
+        profile = client.get(f"{base}/quotation-session", headers=scoped)
+        assert profile.status_code == 200
+        assert profile.json() == {
+            "id": client.get(f"{base}/me").json()["user"]["id"],
+            "email": "fixture-admin@example.com", "name": "Chaitu's", "role": "ADMIN",
+        }
+        ordinary = {"Authorization": "Bearer " + client.cookies.get("access_token")}
+        assert client.get(f"{base}/quotation-session", headers=ordinary).status_code == 401
+        assert client.get(f"{base}/quotation-page-session").status_code == 200
+        assert client.post(f"{base}/refresh", headers=csrf(client)).status_code == 200
+        assert client.get(f"{base}/quotation-session", headers=scoped).status_code == 200
+        assert client.post(f"{base}/logout", headers=csrf(client)).status_code == 200
+        assert client.get(f"{base}/quotation-session", headers=scoped).status_code == 401
+        assert client.get(f"{base}/quotation-page-session").status_code == 401
+        assert client.post(f"{base}/login", json={
+            "email": "user@alphanumeric-demo.com", "password": "User@12345",
+        }).status_code == 200
+        assert client.post(f"{base}/quotation-token", headers=csrf(client)).status_code == 403
+
+
 def solid_png(rgb: tuple[int, int, int], width: int = 64, height: int = 64) -> bytes:
     """Create a real, printable RGB PNG without adding an image-library test dependency."""
     signature = b'\x89PNG\r\n\x1a\n'

@@ -1,4 +1,4 @@
-import { useAuth } from "@clerk/react";
+import { useAuth } from "../../b2bSession";
 import { useEffect, useMemo, useState } from "react";
 import { createPingoScreensApi } from "./api";
 import { App } from "./App";
@@ -19,7 +19,7 @@ export default function PingoScreensWorkspace({ onBack }: { onBack: () => void }
     if (!isLoaded) return;
     if (!isSignedIn) {
       setWorkspace(null);
-      setError("An active Clerk session is required to open Pingo Screens.");
+      setError("An active B2B session is required to open Pingo Screens.");
       return;
     }
 

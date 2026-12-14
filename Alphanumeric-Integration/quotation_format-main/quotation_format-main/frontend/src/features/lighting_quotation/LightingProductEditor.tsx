@@ -6,7 +6,7 @@ import {
   type CSSProperties,
 } from "react";
 
-import {useAuth} from '@clerk/react';
+import {useAuth} from '../../b2bSession';
 
 import {
   Plus,

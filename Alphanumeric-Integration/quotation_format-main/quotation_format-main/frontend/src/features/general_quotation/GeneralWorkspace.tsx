@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { useAuth } from "@clerk/react";
+import { useAuth } from "../../b2bSession";
 import {
   ArrowLeft,
   ArrowRight,

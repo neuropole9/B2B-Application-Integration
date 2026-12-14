@@ -1,7 +1,7 @@
 
 import {
   useAuth,
-} from "@clerk/react";
+} from "../../../b2bSession";
 
 import { Pencil } from "lucide-react";
 
@@ -1472,7 +1472,7 @@ export default function QuotationBuilder({
 
       if (!token) {
         throw new Error(
-          "Unable to get the Clerk session token. Please sign in again.",
+          "Unable to get the B2B session token. Please sign in again.",
         );
       }
 
@@ -3390,7 +3390,7 @@ export default function QuotationBuilder({
 
 
   // When opened from the dashboard sidebar, fetch saved quotations
-  // automatically once the Clerk session is ready.
+  // automatically once the B2B session is ready.
   useEffect(() => {
     if (!startInSavedQuotations || !isAuthLoaded || !isSignedIn) return;
     let active = true;
@@ -3398,7 +3398,7 @@ export default function QuotationBuilder({
       setLoadingSavedQuotations(true);
       try {
         const token = await getToken();
-        if (!token) throw new Error("Unable to get the Clerk session token.");
+        if (!token) throw new Error("Unable to get the B2B session token.");
         const result = await listQuotations({ limit: 500 }, token);
         if (active) setSavedQuotations(result.items);
       } catch (err) {

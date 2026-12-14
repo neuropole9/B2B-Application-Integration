@@ -1,7 +1,7 @@
 import InquiryWorkspace, { type QuotationView } from "../features/quotations/InquiryWorkspace";
 import "../features/quotations/quotation.css";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { useAuth } from "@clerk/react";
+import { useAuth } from "../b2bSession";
 import ProfileMenu from "../components/ProfileMenu";
 import NotificationBell from "../components/NotificationBell";
 

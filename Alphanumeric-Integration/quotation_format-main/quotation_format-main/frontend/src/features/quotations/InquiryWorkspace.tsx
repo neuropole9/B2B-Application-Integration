@@ -1,5 +1,5 @@
 import React, {useEffect, useMemo, useState} from 'react';
-import {useAuth} from '@clerk/react';
+import {useAuth} from '../../b2bSession';
 import {ClipboardList,Package,Plus,Trash2,ArrowLeft,ArrowRight,Download,Eye,Layers,House,FileText,Search,CheckCircle2,Save,Settings2,X,Edit3,RefreshCw,ShoppingCart} from 'lucide-react';
 
 const API=(import.meta.env.VITE_API_URL||'http://127.0.0.1:8002').replace(/\/$/,'');
@@ -84,7 +84,7 @@ type TokenGetter = () => Promise<string | null>;
 let activeTokenGetter: TokenGetter | null = null;
 async function authenticatedFetch(path:string, init:RequestInit = {}):Promise<Response>{
  const token=await activeTokenGetter?.();        
- if(!token)throw new Error('Your Clerk session is unavailable. Please sign in again.');
+ if(!token)throw new Error('Your B2B session is unavailable. Please sign in again.');
  const headers=new Headers(init.headers);
  headers.set('Authorization',`Bearer ${token}`);
  return fetch(`${API}${path}`,{...init,headers});

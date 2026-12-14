@@ -2,7 +2,8 @@ from fastapi import Cookie, Depends, Header, HTTPException, Request, status
 from sqlalchemy.orm import Session
 import jwt
 from .db import get_db
-from .models import User
+from datetime import datetime, timezone
+from .models import AuthSession, User
 from .security import access_token_claims, temporary_expired
 from .config import settings
 
@@ -31,10 +32,15 @@ def get_current_user(request: Request, access_token: str | None = Cookie(default
         return _authorize_request_user(request, db, user)
     if settings.clerk_auth_enabled and not settings.clerk_legacy_auth_enabled:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Sign in with Clerk")
-    if not access_token:
+    user, _ = validate_session_token(access_token, db)
+    return _authorize_request_user(request, db, user)
+
+
+def validate_session_token(token: str | None, db: Session, *, token_type: str = "access", require_session: bool = False) -> tuple[User, str | None]:
+    if not token:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
     try:
-        claims = access_token_claims(access_token)
+        claims = access_token_claims(token, token_type=token_type)
         user_id = str(claims["sub"])
     except jwt.PyJWTError:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session expired")
@@ -43,11 +49,18 @@ def get_current_user(request: Request, access_token: str | None = Cookie(default
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User unavailable")
     if claims.get("ver", 0) != user.auth_version or temporary_expired(user):
         raise HTTPException(401, "Session expired; sign in again")
-    if user.must_change_password and request.url.path not in {
-        "/api/v1/auth/me", "/api/v1/auth/change-password", "/api/v1/auth/logout"
-    }:
-        raise HTTPException(403, "Password change is required before accessing projects")
-    return _authorize_request_user(request, db, user)
+    session_id = claims.get("sid")
+    if require_session and not session_id:
+        raise HTTPException(401, "Refresh the B2B session")
+    if session_id:
+        session = db.get(AuthSession, session_id)
+        if (
+            session is None
+            or session.user_id != user.id
+            or session.expires_at.replace(tzinfo=timezone.utc) <= datetime.now(timezone.utc)
+        ):
+            raise HTTPException(401, "Session expired; sign in again")
+    return user, session_id
 
 
 def _authorize_request_user(request: Request, db: Session, user: User) -> User:

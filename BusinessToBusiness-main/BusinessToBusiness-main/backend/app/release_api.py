@@ -570,7 +570,10 @@ def change_password(body: PasswordChangeIn, response: Response, db: Session = De
     for invitation in db.scalars(select(m.CustomerInvitation).where(m.CustomerInvitation.user_id == user.id, m.CustomerInvitation.status == "PENDING")):
         invitation.status = "ACCEPTED"; invitation.consumed_at = datetime.now(timezone.utc)
     refresh = new_refresh_token()
-    db.add(m.AuthSession(user_id=user.id, refresh_hash=token_hash(refresh), expires_at=datetime.now(timezone.utc) + timedelta(days=settings.refresh_token_days)))
-    set_auth_cookies(response, user, refresh, new_csrf_token())
+    session = m.AuthSession(user_id=user.id, refresh_hash=token_hash(refresh),
+                            expires_at=datetime.now(timezone.utc) + timedelta(days=settings.refresh_token_days))
+    db.add(session)
+    db.flush()
+    set_auth_cookies(response, user, refresh, new_csrf_token(), session.id)
     audit(db, user.id, "auth.password_changed", "user", user.id); db.commit()
     return {"ok": True}

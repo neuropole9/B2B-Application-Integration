@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { SignIn, SignOutButton, useAuth } from "@clerk/react";
+import { B2B_URL, getToken, logout, SessionError } from "./b2bSession";
 import Dashboard from "./dashboard/Dashboard";
 import EmployeeDashboard from "./dashboard/EmployeeDashboard";
 import PurchaseOrderModule from "./features/purchase_order/PurchaseOrderModule";
@@ -16,7 +16,6 @@ type MeResponse = { authenticated: boolean; user: User };
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 
 export default function App() {
-  const { isLoaded, isSignedIn, userId, getToken } = useAuth();
   const [user, setUser] = useState<User | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -31,44 +30,59 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!isLoaded) return;
-    if (!isSignedIn || !userId) {
-      setUser(null);
-      setError("");
-      setLoading(false);
-      return;
-    }
     const controller = new AbortController();
     let active = true;
+    let permanentlyDenied = false;
+    let checking = false;
     setLoading(true);
     setError("");
     setUser(null);
-    (async () => {
+    async function verify() {
+      if (permanentlyDenied || checking) return;
+      checking = true;
       try {
         const token = await getToken();
-        if (!token) throw new Error("Clerk session token unavailable.");
         const response = await fetch(`${API_URL}/api/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
           signal: controller.signal,
         });
-        if (response.status === 401) throw new Error("Backend rejected Clerk session (401). Check Clerk keys and JWT configuration.");
-        if (response.status === 403) throw new Error("Your Clerk account does not have an active Quotation application account (403).");
+        if (response.status === 401) throw new SessionError(401);
+        if (response.status === 403) throw new SessionError(403);
         if (!response.ok) throw new Error(`Backend error (${response.status}).`);
         const result: MeResponse = await response.json();
         if (!result.authenticated || !result.user?.is_active) throw new Error("Access denied.");
-        if (active) setUser(result.user);
+        if (active) {
+          setError("");
+          setUser(result.user);
+        }
       } catch (err) {
-        if (active) setError(err instanceof Error ? err.message : "Cannot reach backend.");
+        if (err instanceof SessionError && err.status === 403) permanentlyDenied = true;
+        if (active && err instanceof SessionError && err.status === 401 && window.top === window) {
+          window.location.replace(B2B_URL + "/login");
+        }
+        if (active) {
+          setUser(null);
+          setError(err instanceof Error ? err.message : "Cannot reach backend.");
+        }
       } finally {
+        checking = false;
         if (active) setLoading(false);
       }
-    })();
-    return () => { active = false; controller.abort(); };
-  }, [getToken, isLoaded, isSignedIn, userId, attempt]);
+    }
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") void verify();
+    };
+    void verify();
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      active = false;
+      controller.abort();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [attempt]);
 
-  if (!isLoaded || (isSignedIn && loading)) return <main className="center"><p>Verifying account…</p></main>;
-  if (!isSignedIn) return <main className="login"><div className="login-heading"><h1>AlphaNumeric</h1><p>Project Management · Authorized employee login</p></div><SignIn withSignUp={false} transferable={false} /></main>;
-  if (error) return <main className="center"><div className="message"><h2>Unable to access application</h2><p>{error}</p><div className="actions"><button onClick={refresh}>Retry</button><SignOutButton><button className="secondary">Sign out</button></SignOutButton></div></div></main>;
+  if (loading) return <main className="center"><p>Verifying account…</p></main>;
+  if (error) return <main className="center"><div className="message"><h2>Unable to access application</h2><p>{error}</p><div className="actions"><button onClick={refresh}>Retry</button><button className="secondary" onClick={() => void logout()}>Sign out</button></div></div></main>;
   if (!user) return <main className="center">No user profile returned.</main>;
   if (pathname === "/purchase-orders") {
     return (
