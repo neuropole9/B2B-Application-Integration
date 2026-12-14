@@ -17,7 +17,7 @@ from openpyxl import Workbook
 
 from .config import settings
 from .db import get_db
-from .deps import get_current_user, require_csrf, require_permission, ensure_workspace, has_permission
+from .deps import get_current_user, require_csrf, require_permission, ensure_workspace, has_permission, validate_session_token
 from .security import verify_password, create_access_token, new_refresh_token, token_hash, new_csrf_token, hash_password, normalize_email, temporary_expired
 from . import models as m
 from .services import (
@@ -831,8 +831,8 @@ def activity_for(db: Session, entity_type: str, entity_id: str):
              "metadata": r.metadata_json or {}, "created_at": iso(r.created_at)} for r in rows]
 
 
-def set_auth_cookies(response: Response, user: m.User, refresh: str, csrf: str):
-    response.set_cookie("access_token", create_access_token(user.id, user.auth_version), httponly=True,
+def set_auth_cookies(response: Response, user: m.User, refresh: str, csrf: str, session_id: str):
+    response.set_cookie("access_token", create_access_token(user.id, user.auth_version, session_id), httponly=True,
                         secure=settings.cookie_secure, samesite="lax",
                         max_age=settings.access_token_minutes*60, path="/")
     response.set_cookie("refresh_token", refresh, httponly=True, secure=settings.cookie_secure,
@@ -856,11 +856,12 @@ def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
         raise HTTPException(401, "Invalid email or password")
     _LOGIN_ATTEMPTS.pop(key, None)
     refresh = new_refresh_token(); csrf = new_csrf_token()
-    db.add(m.AuthSession(user_id=u.id, refresh_hash=token_hash(refresh),
-                         expires_at=datetime.now(timezone.utc)+timedelta(days=settings.refresh_token_days)))
+    sess = m.AuthSession(user_id=u.id, refresh_hash=token_hash(refresh),
+                         expires_at=datetime.now(timezone.utc)+timedelta(days=settings.refresh_token_days))
+    db.add(sess)
     u.last_login = datetime.now(timezone.utc)
     audit(db, u.id, "auth.login", "user", u.id)
-    db.commit(); set_auth_cookies(response, u, refresh, csrf)
+    db.commit(); set_auth_cookies(response, u, refresh, csrf, sess.id)
     return {"user": user_out(u)}
 
 
@@ -879,7 +880,7 @@ def refresh(request: Request, response: Response, db: Session = Depends(get_db))
         raise HTTPException(401, "User unavailable")
     newr = new_refresh_token(); sess.refresh_hash = token_hash(newr)
     sess.expires_at = datetime.now(timezone.utc)+timedelta(days=settings.refresh_token_days)
-    csrf = new_csrf_token(); db.commit(); set_auth_cookies(response, user, newr, csrf)
+    csrf = new_csrf_token(); db.commit(); set_auth_cookies(response, user, newr, csrf, sess.id)
     return {"user": user_out(user)}
 
 
@@ -898,6 +899,41 @@ def logout(request: Request, response: Response, db: Session = Depends(get_db)):
 @router.get("/auth/me")
 def me(user: m.User = Depends(get_current_user)):
     return {"user": user_out(user)}
+
+
+def require_quotation_access(user: m.User):
+    if user.must_change_password or user.role not in {"ADMIN", "SUPER_ADMIN"}:
+        raise HTTPException(403, "Quotation Studio access denied")
+    # The studio exposes both workspaces through the same dashboard.
+    ensure_workspace(user, "AUTOMATION")
+    ensure_workspace(user, "LIGHTING")
+
+
+@router.post("/auth/quotation-token", dependencies=[Depends(require_csrf)])
+def quotation_token(request: Request, response: Response, db: Session = Depends(get_db)):
+    user, session_id = validate_session_token(request.cookies.get("access_token"), db, require_session=True)
+    require_quotation_access(user)
+    response.headers["Cache-Control"] = "no-store"
+    return {"token": create_access_token(user.id, user.auth_version, session_id, token_type="quotation")}
+
+
+@router.get("/auth/quotation-session")
+def quotation_session(request: Request, response: Response, db: Session = Depends(get_db)):
+    scheme, _, token = request.headers.get("Authorization", "").partition(" ")
+    user, _ = validate_session_token(
+        token if scheme.lower() == "bearer" else None, db, token_type="quotation", require_session=True,
+    )
+    require_quotation_access(user)
+    response.headers["Cache-Control"] = "no-store"
+    return {"id": user.id, "email": user.email, "name": user.name, "role": user.role}
+
+
+@router.get("/auth/quotation-page-session")
+def quotation_page_session(request: Request, response: Response, db: Session = Depends(get_db)):
+    user, _ = validate_session_token(request.cookies.get("access_token"), db, require_session=True)
+    require_quotation_access(user)
+    response.headers["Cache-Control"] = "no-store"
+    return {"id": user.id, "email": user.email, "name": user.name, "role": user.role}
 
 
 @router.patch("/auth/profile", dependencies=[Depends(require_csrf)])

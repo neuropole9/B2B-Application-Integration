@@ -1,4 +1,4 @@
-import { useAuth } from "@clerk/react";
+import { useAuth } from "../../b2bSession";
 import Decimal from "decimal.js";
 import {
   ArrowDown,

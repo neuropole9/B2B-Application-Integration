@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "@clerk/react";
+import { useAuth } from "../../b2bSession";
 import { BrowserRouter, NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import { ArrowLeft, FilePlus2, Files, LayoutDashboard, Plus } from "lucide-react";
 import type { InternalAxiosRequestConfig } from "axios";
@@ -68,7 +68,7 @@ export default function InvoiceWorkspace({
         async (config: InternalAxiosRequestConfig) => {
           const token = await getToken();
           if (!token) {
-            throw new Error("Clerk session token unavailable. Sign in again.");
+            throw new Error("B2B session token unavailable. Sign in again.");
           }
           config.headers.set("Authorization", `Bearer ${token}`);
           return config;
@@ -78,7 +78,7 @@ export default function InvoiceWorkspace({
       void getToken()
         .then((token) => {
           if (!token) {
-            throw new Error("Clerk session token unavailable.");
+            throw new Error("B2B session token unavailable.");
           }
           if (active) setAuthReady(true);
         })
@@ -88,7 +88,7 @@ export default function InvoiceWorkspace({
           }
         });
     } else if (isLoaded) {
-      setAuthError("An active Clerk session is required to open Invoice.");
+      setAuthError("An active B2B session is required to open Invoice.");
     }
 
     return () => {

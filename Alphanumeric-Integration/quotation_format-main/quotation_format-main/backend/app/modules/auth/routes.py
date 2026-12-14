@@ -1,11 +1,16 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.core.security import CurrentUser
+from app.core.security import CurrentUser, require_pingo_page_user
 from app.db.session import get_db
 from app.modules.users.models import User
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
+
+
+@router.get("/pingo-page", status_code=204, dependencies=[Depends(require_pingo_page_user)])
+def pingo_page():
+    return None
 
 @router.get("/me")
 def me(clerk_user_id: CurrentUser, db: Session = Depends(get_db)):

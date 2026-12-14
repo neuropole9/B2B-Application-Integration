@@ -94,11 +94,13 @@ async def security_headers(request, call_next):
     if not quotation_origin and settings.environment != "production":
         quotation_origin = "http://localhost:5174"
     frame_sources = "https://*.clerk.accounts.dev https://*.clerk.com"
+    quotation_connect = ""
     if quotation_origin:
         frame_sources = f"{frame_sources} {quotation_origin}"
+        quotation_connect = f" {quotation_origin}"
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
-    response.headers.setdefault("Content-Security-Policy", f"default-src 'self'; img-src 'self' data: blob: https://img.clerk.com; style-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com; font-src 'self' data: https://*.clerk.accounts.dev https://*.clerk.com; script-src 'self' https://*.clerk.accounts.dev https://*.clerk.com; worker-src 'self' blob:; connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com https://clerk-telemetry.com; frame-src {frame_sources}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'")
+    response.headers.setdefault("Content-Security-Policy", f"default-src 'self'; img-src 'self' data: blob: https://img.clerk.com; style-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com; font-src 'self' data: https://*.clerk.accounts.dev https://*.clerk.com; script-src 'self' https://*.clerk.accounts.dev https://*.clerk.com; worker-src 'self' blob:; connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com https://clerk-telemetry.com{quotation_connect}; frame-src {frame_sources}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), microphone=()")
     if settings.environment == "production":
@@ -132,4 +134,4 @@ if static_dir.exists():
         candidate = (static_dir / full_path).resolve()
         if full_path and static_dir.resolve() in candidate.parents and candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(static_dir / "index.html")
+        return FileResponse(static_dir / "index.html", headers={"Cache-Control": "no-store"})

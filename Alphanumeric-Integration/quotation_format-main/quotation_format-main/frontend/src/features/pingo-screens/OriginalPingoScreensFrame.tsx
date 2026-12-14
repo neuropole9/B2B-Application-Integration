@@ -1,5 +1,5 @@
-import { useAuth } from "@clerk/react";
-import { useEffect, useRef } from "react";
+import { useAuth } from "../../b2bSession";
+import { useEffect, useRef, useState } from "react";
 
 const PINGO_ORIGIN = "http://localhost:8081";
 const BACK_TO_HOME_MESSAGE = "alphanumeric:pingo:back-to-home";
@@ -23,6 +23,18 @@ export default function OriginalPingoScreensFrame({
 }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const { getToken } = useAuth();
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    void getToken().then(() => {
+      if (active) setReady(true);
+    }).catch((reason: unknown) => {
+      if (active) setError(reason instanceof Error ? reason.message : "Could not verify the B2B session.");
+    });
+    return () => { active = false; };
+  }, [getToken]);
 
   useEffect(() => {
     function handleMessage(event: MessageEvent<unknown>) {
@@ -53,6 +65,8 @@ export default function OriginalPingoScreensFrame({
     return () => window.removeEventListener("message", handleMessage);
   }, [getToken, onBack]);
 
+  if (error) return <p role="alert">{error}</p>;
+  if (!ready) return null;
   return (
     <iframe
       ref={frameRef}

@@ -1,4 +1,4 @@
-name: businesstobusiness-main
+﻿name: businesstobusiness-main
 
 include:
   - path: ./BusinessToBusiness-main/BusinessToBusiness-main/docker-compose.yml
@@ -53,6 +53,9 @@ services:
       <<: *quotation-database-environment
       FRONTEND_ORIGIN: ${QUOTATION_FRONTEND_ORIGIN:-http://localhost:5174}
       MEDIA_ROOT: /app/media
+      B2B_SESSION_URL: http://app:8080/api/v1/auth/quotation-session
+      B2B_PAGE_SESSION_URL: http://app:8080/api/v1/auth/quotation-page-session
+      QUOTATION_IDENTITY_LINKS: ${QUOTATION_IDENTITY_LINKS:-}
     volumes:
       - quotation_media_data:/app/media
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
@@ -76,6 +79,7 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_URL: ${QUOTATION_API_URL:-http://localhost:8001}
+        VITE_B2B_URL: ${B2B_URL:-http://localhost:8080}
     depends_on:
       quotation-api:
         condition: service_healthy
@@ -97,7 +101,7 @@ services:
     ports:
       - "8081:80"
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/health"]
       interval: 10s
       timeout: 5s
       retries: 10

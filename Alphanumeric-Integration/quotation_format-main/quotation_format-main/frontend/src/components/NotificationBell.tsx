@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useAuth } from "@clerk/react";
+import { useAuth } from "../b2bSession";
 import {
   Bell,
   Check,

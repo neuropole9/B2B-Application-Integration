@@ -15,7 +15,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { useAuth, useUser } from "@clerk/react";
+import { B2B_URL, useAuth } from "../b2bSession";
 import ProfileMenu from "../components/ProfileMenu";
 
 import {
@@ -1150,15 +1150,9 @@ export default function Dashboard({
 }) {
   const moduleBackHandlerRef = useRef<(() => void) | null>(null);
   const { getToken } = useAuth();
-  const { user: clerkUser } = useUser();
-
-  const clerkEmail =
-    clerkUser?.primaryEmailAddress?.emailAddress?.trim();
-
   const storedEmail = user.email?.trim() || "";
 
   const profileEmail =
-    clerkEmail ||
     (storedEmail.toUpperCase() !== "YOUR_LOGIN_EMAIL"
       ? storedEmail
       : "");
@@ -1362,10 +1356,12 @@ export default function Dashboard({
     );
 
     if (action.type === "return-to-b2b") {
-      if (document.referrer) {
+      if (window.top === window) {
+        window.location.assign(B2B_URL);
+      } else {
         window.parent.postMessage(
           { type: "B2B_QUOTATIONS_BACK" },
-          new URL(document.referrer).origin,
+          new URL(B2B_URL).origin,
         );
       }
       return;
@@ -1520,7 +1516,7 @@ export default function Dashboard({
 
         if (!token) {
           throw new Error(
-            "Clerk session is unavailable. Please sign in again.",
+            "B2B session is unavailable. Please sign in again.",
           );
         }
 
@@ -1685,7 +1681,7 @@ export default function Dashboard({
 
       if (!token) {
         throw new Error(
-          "Clerk session unavailable. Sign in again.",
+          "B2B session unavailable. Sign in again.",
         );
       }
 
@@ -2311,7 +2307,7 @@ export default function Dashboard({
 
       if (!token) {
         throw new Error(
-          "Clerk session unavailable. Sign in again.",
+          "B2B session unavailable. Sign in again.",
         );
       }
 
@@ -2813,7 +2809,7 @@ export default function Dashboard({
 
       if (!token) {
         throw new Error(
-          "Clerk session is unavailable. Please sign in again.",
+          "B2B session is unavailable. Please sign in again.",
         );
       }
 
@@ -2907,7 +2903,7 @@ export default function Dashboard({
 
       if (!token) {
         throw new Error(
-          "Clerk session is unavailable. Please sign in again.",
+          "B2B session is unavailable. Please sign in again.",
         );
       }
 
